@@ -1,0 +1,10 @@
+vg-animations
+.api-key
+*.fasl
+*.*fsl
+*.abcl
+*.cls
+*.abcl-tmp
+parameters.log
+*.svg
+*.mp4

@@ -1,0 +1,10 @@
+* vg-animations
+
+** About
+
+Generate vector graphic animations.
+
+** License
+ISC
+
+Copyright (c) 2026 Jeremiah LaRocco <jeremiah_larocco@fastmail.com>
