@@ -3,5 +3,5 @@
 (in-package :vg-animations)
 
 (defun main (args)
-  (gen-mandel-polys :stream *standard-output*)
+  (poly-example  :stream *standard-output*)
   0)
