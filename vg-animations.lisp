@@ -21,6 +21,7 @@
                                  (string-downcase (symbol-name ,symb))
                                  (slot-value ,o-symb ,symb)))
                        '(,@slots))))))
+
 (defun log-and-comment (svg-stream fmt &rest parameters)
   "Log a message to *debug-stream* and write a comment into svg-stream."
   (let ((msg (apply
@@ -50,9 +51,6 @@
 
 
 
-(defmethod print-object ((obj rotated-polygon-image) stream)
-  (show-slots stream 'rotated-polygon-image obj count center sides spins offset step))
-
 
 (defmethod render-svg ((out pathname) image-context)
   (with-output-to-file (outf out :if-exists :supersede)
@@ -77,7 +75,7 @@
                          image-context)
         (render stream image-context)))))
 
-(defclass rotated-polygon-image (image-context)
+(defclass rotated-polygon-context (image-context)
   ((count :initarg :count :initform (+ 180 (random 180)))
    (center :initarg :center :initform (vec2 0 0))
    (sides :initarg :sides :initform (+ 3 (random 7)))
@@ -86,7 +84,11 @@
    (step :initarg :step :initform (1+ (random 5))))
   (:documentation "SVG image made of rotated polygons"))
 
-(defmethod render (stream (image-context rotated-polygon-image))
+(defmethod print-object ((obj rotated-polygon-context) stream)
+  (show-slots stream 'rotated-polygon-context obj count center sides spins offset step))
+
+
+(defmethod render (stream (image-context rotated-polygon-context))
   (with-slots (count center sides spins offset step) image-context
     (loop :for i :below count :by step :do
       (svg:regular-polygon
@@ -98,6 +100,10 @@
        :stroke-color (vec4 0 0.8 0 1)
        :fill-color (vec4 (random 1.0) (+ 0.2 (random 0.5)) (random 1.0) 0.25)))))
 
+(declaim (inline mandel-iterate
+                 complex-to-vector
+                 random-complex))
+
 (defun complex-to-vector (num)
   (vec2 (realpart num) (imagpart num)))
 
@@ -105,10 +111,11 @@
   (complex (- (/ width 2.0) (random width))
            (- (/ height 2.0) (random height))))
 
+
 (defun mandel-iterate (z &optional (c 0.0) (exp 2.0))
   (+ c (expt z exp)))
 
-(defclass mandelbrot-image-context (image-context)
+(defclass mandelbrot-context (image-context)
   ((c :initarg :c :initform (random-complex 3.8 3.80))
    (exp :initarg :exp :initform (+ 1.0  (random pi)))
    (x-min :initarg :x-min :initform -1.25)
@@ -130,7 +137,7 @@
                     (vec4 (random 1.0) #1# (random 0.2) #2#))))
   (:documentation "SVG images based on Mandelbrot set."))
 
-(defmethod render (stream (image-context mandelbrot-image-context))
+(defmethod render (stream (image-context mandelbrot-context))
   (with-slots (c exp x-min x-max x-count y-min y-max y-count color-map) image-context
     (loop
       :with dx = (/ (- x-max x-min)
@@ -168,7 +175,7 @@
                 (/ 2.5 120)
                 :fill-color (vec4 1.0 0.0 0.0 0.5))))
 
-(defclass polygon-image-context (image-context)
+(defclass polygon-context (image-context)
   ((c :initarg :c :initform (random-complex 3.8 3.80))
    (count :initarg :count :initform (+ 180 (random 180)))
    (sides :initarg :sides :initform (+ 3 (random 4)))
@@ -178,7 +185,7 @@
    (step :initarg :step :initform (1+ (random 5))))
   (:documentation "SVG images made of polygons"))
 
-(defmethod render (stream (image-context polygon-image-context))
+(defmethod render (stream (image-context polygon-context))
   (with-slots (count center sides spins offset step) image-context
     (loop
       :with dt = (/ (* 2 pi) count)
@@ -202,13 +209,13 @@
                                                 (random 1.0)
                                                 0.25)))))
 
-(defclass mandelbrot-poly-image-context (mandelbrot-image-context)
+(defclass mandelbrot-poly-context (mandelbrot-context)
   ((center :initarg :center :initform (vec2 0 0.0))
    (spins :initarg :spins :initform (1+ (random 2.0)))
    (offset :initarg :offset :initform (random (* pi 7))))
   (:documentation "SVG image based on Mandelbrot set, made with polygons."))
 
-(defmethod render (stream (image-context mandelbrot-poly-image-context))
+(defmethod render (stream (image-context mandelbrot-poly-context))
   (with-slots (c exp
                x-min x-max x-count
                y-min y-max y-count
