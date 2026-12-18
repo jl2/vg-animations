@@ -2,7 +2,7 @@
 
 (defpackage :vg-animations
 
-  (:nicknames :va)
+  (:nicknames :vga)
 
   (:use #:cl
         #:alexandria
