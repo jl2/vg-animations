@@ -8,8 +8,8 @@
    (offset :initarg :offset :initform (random (* pi 7))))
   (:documentation "SVG image based on Mandelbrot set, made with polygons."))
 
-(defmethod linear-interpolate ((first-context mandelbrot-context)
-                               (second-context mandelbrot-context)
+(defmethod linear-interpolate ((first-context mandelbrot-poly-context)
+                               (second-context mandelbrot-poly-context)
                                t-val)
   (make-instance 'mandelbrot-context
                  :height (slot-value first-context 'height)
@@ -17,6 +17,7 @@
                  :view-width (slot-value first-context 'view-width)
                  :view-min (slot-value first-context 'view-min)
                  :stroke-width (slot-value first-context 'stroke-width)
+                 :stroke-color (slot-value first-context 'stroke-color)
                  :c (linear-interpolate (slot-value first-context 'c)
                                         (slot-value second-context 'c)
                                         t-val)

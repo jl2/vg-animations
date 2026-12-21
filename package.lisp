@@ -15,6 +15,7 @@
 
    #:main
 
+   #:animate
    #:render
    #:render-svg
 

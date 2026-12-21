@@ -6,6 +6,7 @@
   ((width :initarg :width :initform 1200)
    (height :initarg :height :initform 1200)
    (title :initarg :title :initform "image")
+   (stroke-color :initarg :stroke-color :initform (vec4 255 255 255 1.0))
    (stroke-width :initarg :stroke-width :initform 0.0015)
    (view-min :initarg :view-min :initform (vec2 -1.0 -1.0))
    (view-width :initarg :view-width :initform (vec2 2.0 2.0)))
@@ -44,9 +45,11 @@
 
 
 (defmethod render-svg (stream (image-context image-context))
-  (with-slots (width height stroke-width title view-min view-width) image-context
+  (with-slots (width height stroke-width stroke-color title view-min view-width) image-context
     (svg:with-svg (stream width height
                    :default-stroke-width stroke-width
+                   :default-stroke-color stroke-color
+
                    ;; :view-min view-min
                    ;; :view-width view-width
                    :title title)

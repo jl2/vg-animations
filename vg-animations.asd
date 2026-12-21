@@ -8,6 +8,7 @@
   :serial t
 
   :depends-on (#:alexandria
+               #:lparallel
                #:gtools
                #:svg)
 
