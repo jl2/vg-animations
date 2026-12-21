@@ -12,11 +12,20 @@
 
   (:export
    #:*debug-log-file*
+
    #:main
-   #:poly-example
-   #:mandel-svg
-   #:polygon-art
-   #:mandel-example
-   #:polygon-example
-   #:gen-mandel-polys
+
+   #:render
+   #:render-svg
+
+   #:image-context
+   #:linear-interpolate
+
+   #:mandelbrot-context
+
+   #:rotated-polygon-context
+
+   #:polygon-context
+
+   #:mandelbrot-poly-context
    ))

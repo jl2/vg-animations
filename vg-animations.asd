@@ -11,6 +11,14 @@
                #:gtools
                #:svg)
 
-  :components ((:file "package")
-               (:file "main")
-               (:file "vg-animations")))
+  :components
+  (
+   (:file "package")
+   (:file "vg-animations")
+   (:file "image-context")
+   (:file "mandelbrot-context")
+   (:file "mandelbrot-poly-context")
+   (:file "rotated-polygon-context")
+   (:file "polygon-context")
+   (:file "main")
+   ))

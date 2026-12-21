@@ -3,5 +3,9 @@
 (in-package :vg-animations)
 
 (defun main (args)
-  (poly-example  :stream *standard-output*)
+  (declare (ignorable args))
+  (with-output-to-file (outf (or (cadr args)
+                                 "mandel-poly.svg"))
+    (vga::render-svg outf
+                     (make-instance 'vga:mandelbrot-poly-context)))
   0)
