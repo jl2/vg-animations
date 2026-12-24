@@ -15,7 +15,7 @@
 
    #:main
 
-   #:animate
+   #:animate-linear-interpolation
    #:render
    #:render-svg
 

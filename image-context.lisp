@@ -49,9 +49,8 @@
     (svg:with-svg (stream width height
                    :default-stroke-width stroke-width
                    :default-stroke-color stroke-color
-
-                   ;; :view-min view-min
-                   ;; :view-width view-width
+                   :view-min view-min
+                   :view-width view-width
                    :title title)
       (log-and-comment stream
                        "~a~%"

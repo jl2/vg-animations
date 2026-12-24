@@ -4,8 +4,10 @@
 
 (defun main (args)
   (declare (ignorable args))
-  (with-output-to-file (outf (or (cadr args)
-                                 "mandel-poly.svg"))
-    (vga::render-svg outf
-                     (make-instance 'vga:mandelbrot-poly-context)))
-  0)
+  (vga:animate-linear-interpolation :movie-name (cadr args))
+  0
+  ;; (with-output-to-file (outf (cadr args))
+  ;;   (vga::render-svg outf
+  ;;                    (make-instance 'vga:mandelbrot-poly-context))
+  ;;   0)
+  )

@@ -6,6 +6,21 @@
                  complex-to-vector
                  random-complex))
 
+(defparameter *mandelbrot-color-map*
+  (list (vec4 (random 0.2) #1=(random 0.4) (random 1.0) #2=(random 0.3))
+        (vec4 (random 0.3) #1# (random 0.9) #2#)
+        (vec4 (random 0.4) #1# (random 0.8) #2#)
+        (vec4 (random 0.5) #1# (random 0.7) #2#)
+        (vec4 (random 0.6) #1# (random 0.6) #2#)
+        (vec4 (random 0.7) #1# (random 0.5) #2#)
+        (vec4 (random 0.8) #1# (random 0.4) #2#)
+        (vec4 (random 0.9) #1# (random 0.3) #2#)
+        (vec4 (random 1.0) #1# (random 0.2) #2#)))
+
+(defun gen-mandelbrot-color-map (&key (count 20) (alpha (random 0.5)))
+  (setf *mandelbrot-color-map*
+        (loop :for i :below count :collecting (vec4 (random 0.8) (random 0.5) (random 0.8) alpha))))
+
 (defun complex-to-vector (num)
   (vec2 (realpart num) (imagpart num)))
 
@@ -18,25 +33,15 @@
   (+ c (expt z exp)))
 
 (defclass mandelbrot-context (image-context)
-  ((c :initarg :c :initform (random-complex 3.8 3.80))
-   (exp :initarg :exp :initform (+ 1.0  (random pi)))
-   (x-min :initarg :x-min :initform -1.25)
-   (x-max :initarg :x-max :initform 1.25)
-   (x-count :initarg :x-count :initform 8)
-   (y-min :initarg :y-min :initform -1.25)
-   (y-max :initarg :y-max :initform 1.25)
-   (y-count :initarg :y-count :initform 256)
-   (color-map
-    :initarg :color-map
-    :initform (list (vec4 (random 0.2) #1=(random 0.4) (random 1.0) #2=(random 0.3))
-                    (vec4 (random 0.3) #1# (random 0.9) #2#)
-                    (vec4 (random 0.4) #1# (random 0.8) #2#)
-                    (vec4 (random 0.5) #1# (random 0.7) #2#)
-                    (vec4 (random 0.6) #1# (random 0.6) #2#)
-                    (vec4 (random 0.7) #1# (random 0.5) #2#)
-                    (vec4 (random 0.8) #1# (random 0.4) #2#)
-                    (vec4 (random 0.9) #1# (random 0.3) #2#)
-                    (vec4 (random 1.0) #1# (random 0.2) #2#))))
+  ((c :initarg :c :initform (+ (complex -2.5 -2.5) (random-complex 5.0 5.0)) :accessor mc-c)
+   (title :initform "mandelbrot")
+   (exp :initarg :exp :initform (1+ (random 4.0)) :accessor mc-exp)
+   (x-min :initarg :x-min :initform -2.5)
+   (x-max :initarg :x-max :initform 2.5)
+   (x-count :initarg :x-count :initform 24)
+   (y-min :initarg :y-min :initform -2.5)
+   (y-max :initarg :y-max :initform 2.5)
+   (y-count :initarg :y-count :initform 24))
   (:documentation "SVG images based on Mandelbrot set."))
 
 (defgeneric linear-interpoalte (a v t-val)
@@ -86,15 +91,18 @@
                  :y-count (linear-interpolate (slot-value first-context 'y-count)
                                           (slot-value second-context 'y-count)
                                           t-val)
-                 :color-map (slot-value first-context 'color-map)))
+                 ))
 
 (defmethod print-object ((obj mandelbrot-context) stream)
   (call-next-method)
-  (show-slots stream obj c exp x-min x-max x-count y-min y-max y-count color-map))
+  (show-slots stream obj c exp x-min x-max x-count y-min y-max y-count))
+
 
 (defmethod render (stream (image-context mandelbrot-context))
-  (with-slots (c exp x-min x-max x-count y-min y-max y-count color-map) image-context
+  (with-slots (c exp x-min x-max x-count y-min y-max y-count count) image-context
     (loop
+      :with color-map = *mandelbrot-color-map*
+
       :with dx = (/ (- x-max x-min)
                     x-count)
       :for i :below x-count
@@ -110,8 +118,8 @@
            :do
               (loop
                 :for mpt = pt :then goes-to
-                :for i :below 9
-                :while (< (abs mpt) 4.0)
+                :for i :below count
+                :while (< (abs mpt) 8.0)
                 :for goes-to = (mandel-iterate mpt c exp)
                   :then (mandel-iterate goes-to c exp)
 
