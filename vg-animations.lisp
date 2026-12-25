@@ -38,18 +38,19 @@
 (defvar *current-movie-sequence* 51)
 
 
+
 (defun animate-linear-interpolation (&key
                                        (movie-sequence-number (incf *current-movie-sequence*))
                                        (context-count 10)
                                        (context-type 'mandelbrot-poly-context)
                                        (contexts (loop :for i :below context-count
-                                                        :collecting (make-instance context-type))
+                                                       :collecting (make-instance context-type))
                                                  ;; (sort
-                                                  ;; (loop :for i :below context-count
-                                                  ;;       :collecting (make-instance context-type))
-                                                  ;; #'<
-                                                  ;; :key (lambda (val) (abs (mc-exp val))))
-                                                 )
+                                                 ;; (loop :for i :below context-count
+                                                 ;;       :collecting (make-instance context-type))
+                                                 ;; #'<
+                                                 ;; :key (lambda (val) (abs (mc-exp val))))
+                                                  )
                                        ;; (first-context (make-instance 'mandelbrot-poly-context))
                                        ;; (second-context (make-instance 'mandelbrot-poly-context))
                                        (movie-name (slot-value (car contexts) 'title))
